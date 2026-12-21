@@ -4,6 +4,8 @@ A simple, friendly budget tracker built with plain HTML, CSS and JavaScript — 
 
 This is my first GitHub project. The goal was to build something practical while learning how a real project is structured, saved and shared.
 
+**Live demo:** <https://slugg276.github.io/budget-tracker/>
+
 ## Features
 
 - Add income and expenses with a description, amount, category and date
