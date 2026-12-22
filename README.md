@@ -14,7 +14,7 @@ This is my first GitHub project. The goal was to build something practical while
 - View spending by category
 - Filter transactions by income or expenses
 - Delete transactions
-- Load example data to see how it works
+- Load example data to see how it works, then clear it all in one click
 - Export your transactions as a CSV file
 - Data is saved in your browser with `localStorage`, so it is still there when you come back
 

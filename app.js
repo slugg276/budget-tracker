@@ -166,6 +166,14 @@ document.querySelector("#load-examples").addEventListener("click", () => {
   render();
 });
 
+document.querySelector("#clear-all").addEventListener("click", () => {
+  if (!transactions.length) return;
+  if (!confirm("Delete all transactions? This cannot be undone.")) return;
+  transactions = [];
+  saveTransactions();
+  render();
+});
+
 document.querySelector("#export-csv").addEventListener("click", () => {
   const rows = [
     ["Description", "Amount", "Type", "Category", "Date"],
