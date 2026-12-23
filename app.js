@@ -57,11 +57,19 @@ function renderSummary() {
   document.querySelector("#total-income").textContent = money.format(income);
   document.querySelector("#total-expenses").textContent = money.format(expenses);
 
+  // The goal is monthly, so only count this calendar month's expenses —
+  // otherwise December's spending would still fill the bar in January.
+  const now = new Date();
+  const monthPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  const monthExpenses = transactions
+    .filter((item) => item.type === "expense" && item.date.startsWith(monthPrefix))
+    .reduce((sum, item) => sum + item.amount, 0);
+
   const goal = Number(goalInput.value) || 0;
-  const percent = goal > 0 ? Math.min((expenses / goal) * 100, 100) : 0;
+  const percent = goal > 0 ? Math.min((monthExpenses / goal) * 100, 100) : 0;
   document.querySelector("#budget-progress").style.width = `${percent}%`;
   document.querySelector("#budget-message").textContent = goal > 0
-    ? `You have spent ${money.format(expenses)} of your ${money.format(goal)} goal (${Math.round((expenses / goal) * 100)}%).`
+    ? `You have spent ${money.format(monthExpenses)} of your ${money.format(goal)} goal this month (${Math.round((monthExpenses / goal) * 100)}%).`
     : "Set a goal above to track your spending progress.";
 }
 
