@@ -162,6 +162,16 @@ goalInput.addEventListener("input", () => {
 });
 
 document.querySelector("#load-examples").addEventListener("click", () => {
+  // Loading examples replaces everything, so warn first if there is
+  // real data to lose — one stray click shouldn't wipe it.
+  if (
+    transactions.length &&
+    !confirm(
+      `Load example data? This will replace your ${transactions.length} current transaction(s) and cannot be undone.`
+    )
+  ) {
+    return;
+  }
   const today = new Date().toISOString().slice(0, 10);
   transactions = [
     { id: crypto.randomUUID(), description: "Monthly salary", amount: 1800, type: "income", category: "Salary", date: today },
